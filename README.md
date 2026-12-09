@@ -6,7 +6,7 @@
 
 | 分类 | 涉及内容 | 代表文件 |
 | --- | --- | --- |
-| 排序与贪心 | 冒泡排序、快速排序、活动选择 | `maopao.c`、`quick_sort.c`、`greedy.c` |
+| 排序与贪心 | 插入、冒泡、快速、选择、归并排序与活动选择 | `sort.c`、`maopao.c`、`quick_sort.c`、`greedy.c` |
 | 字符串算法 | KMP、最长公共子序列、字符串压缩 | `kmp.c`、`lcs.c`、`lsc_matrix.c`、`261014zip_strlen.c` |
 | 二叉树 | 遍历、层序建树、宽度计算、右视图、同值路径 | `tree.c`、`2610281.c`、`261028right_inspection_tree.c`、`261028special_route.c` |
 | 平衡树 | AVL 树判断与删除 | `261118AVL_judging.c`、`AVL_delete.c` |
@@ -20,7 +20,7 @@
 
 - 以日期开头的文件使用 `YYMMDD` 格式，例如 `261202` 表示 2026 年 12 月 2 日完成或整理的练习。
 - 大多数题目程序从标准输入读取数据，并将结果输出到标准输出。
-- `tree.c`、`union-find.c` 和 `AVL_delete.c` 更偏向数据结构接口或课堂代码片段，不一定包含可直接运行的 `main` 函数。
+- `tree.c`、`union-find.c`、`AVL_delete.c` 和 `sort.c` 更偏向数据结构接口或课堂代码片段，不一定能作为单个程序直接编译运行。
 - `261202coral_garden` 是 C 源文件，但保留了原本没有 `.c` 后缀的文件名。
 
 ## 编译与运行
