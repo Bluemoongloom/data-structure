@@ -1,0 +1,83 @@
+#include <stdio.h>
+#include <string.h>
+
+// 根据数据规模：1 <= n <= 2000, 0 <= m <= 5000
+#define MAXN 2005
+#define MAXM 5005
+
+// 链式前向星存图（C语言中高效存邻接表的常用写法）
+int head[MAXN];     // head[u] 存储节点 u 的第一条出边在边集数组中的下标
+int to[MAXM];       // to[i] 存储第 i 条边指向的终点
+int next_edge[MAXM];// next_edge[i] 存储与第 i 条边同起点的下一条边的下标
+int edge_cnt = 0;   // 边的总数计数器
+
+int in_degree[MAXN];// 存储每门课程的入度（即需要修的先修课程数量）
+int queue[MAXN];    // 数组模拟队列，用于 BFS 拓扑排序
+
+// 添加一条从 u 指向 v 的有向边（表示学完 u 才能学 v）
+void add_edge(int u, int v) {
+    to[edge_cnt] = v;
+    next_edge[edge_cnt] = head[u];
+    head[u] = edge_cnt++;
+}
+
+int main() {
+    int n, m;
+    // 读取课程总数 n 和先修关系数 m
+    if (scanf("%d %d", &n, &m) != 2) {
+        return 0;
+    }
+
+    // 初始化邻接表表头为 -1，入度数组清零
+    memset(head, -1, sizeof(head));
+    memset(in_degree, 0, sizeof(in_degree));
+
+    // 读取 m 组先修关系
+    for (int i = 0; i < m; i++) {
+        int after, before;
+        scanf("%d %d", &after, &before);
+        // 必须先修 before 才能修 after，所以建立有向边：before -> after
+        add_edge(before, after);
+        // after 的先修课程数量（入度）加 1
+        in_degree[after]++;
+    }
+
+    // 初始化队列的队头和队尾指针
+    int front = 0, rear = 0;
+
+    // 1. 将所有入度为 0 的课程（无先修要求）加入队列
+    for (int i = 0; i < n; i++) {
+        if (in_degree[i] == 0) {
+            queue[rear++] = i;
+        }
+    }
+
+    int learned_count = 0; // 记录成功修完的课程数量
+
+    // 2. 开始 BFS 拓扑排序
+    while (front < rear) {
+        // 弹出队头课程 u，表示已经修完该课程
+        int u = queue[front++];
+        learned_count++;
+
+        // 遍历所有依赖课程 u 的后续课程 v
+        for (int i = head[u]; i != -1; i = next_edge[i]) {
+            int v = to[i];
+            // 课程 v 的一门先修课已完成，入度减 1
+            in_degree[v]--;
+            // 如果 v 的所有先修课都已修完（入度变为 0），则将其加入队列
+            if (in_degree[v] == 0) {
+                queue[rear++] = v;
+            }
+        }
+    }
+
+    // 3. 如果修完的课程总数等于 n，说明无环，可以修完所有课程
+    if (learned_count == n) {
+        printf("true\n");
+    } else {
+        printf("false\n");
+    }
+
+    return 0;
+}
